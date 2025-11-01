@@ -1,0 +1,1798 @@
+{
+  "version": 3,
+  "sources": [
+    "../../bank_app/contract.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAOQ;AAAmC;AAAnC;AACA;AAA+B;AAA/B;AAJR;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;AAAA;;;;;;;;;;;AASK;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAGU;AAAA;;AAAiB;;AAAjB;AAAP;AACO;AAAA;;AAAmB;;AAAnB;AAAP;AACO;;AAAA;AAAP;AAG4B;AAAyB;;AAAzB;AAAA;AAAA;AAAA;;AAAA;AACzB;;;AACC;AAAA;AAAA;AAAA;AAA0B;AAA1B;AAAA;AAAA;AAAA;AAGZ;AAAA;;;AACY;AAAmB;;AAAnB;AAAA;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAIJ;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAEO;AAAmB;;AAAnB;AAAA;AAAA;AAAA;AApBV;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAgBO;AAAmB;;AAAnB;AAAA;;AAAA;AAAA;;;;AAMP;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAG+B;AAAyB;;AAAzB;AAAA;AAAA;AAAA;AAC5B;AAAA;AACO;;AAAA;AAAP;AAGS;AACI;;;;;;;;AADJ;;;AAGD;;;AAHC;;;AAOT;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AACA;AAAmB;;AAAnB;AAAA;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAhBH;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAsBuB;AAAyB;;AAAzB;AAAA;AAAA;AAAA;AACpB;AAAA;AAHH;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 1 0"
+    },
+    "5": {
+      "op": "bytecblock \"user_balances\" \"total_deposited\" \"total_users\" 0x151f7c75"
+    },
+    "54": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "56": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "59": {
+      "op": "bytec_1 // \"total_deposited\"",
+      "defined_out": [
+        "\"total_deposited\""
+      ],
+      "stack_out": [
+        "\"total_deposited\""
+      ]
+    },
+    "60": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "\"total_deposited\"",
+        "0"
+      ],
+      "stack_out": [
+        "\"total_deposited\"",
+        "0"
+      ]
+    },
+    "61": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "62": {
+      "op": "bytec_2 // \"total_users\"",
+      "defined_out": [
+        "\"total_users\""
+      ],
+      "stack_out": [
+        "\"total_users\""
+      ]
+    },
+    "63": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "\"total_users\"",
+        "0"
+      ]
+    },
+    "64": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "65": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "67": {
+      "op": "bz main___algopy_default_create@12",
+      "stack_out": []
+    },
+    "70": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "72": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "73": {
+      "error": "OnCompletion must be NoOp",
+      "op": "assert // OnCompletion must be NoOp",
+      "stack_out": []
+    },
+    "74": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "76": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "77": {
+      "op": "pushbytess 0x3298e7c0 0x31214176 0x40b450d6 // method \"deposit(pay)uint64\", method \"withdraw(uint64)uint64\", method \"getMyBalance()uint64\"",
+      "defined_out": [
+        "Method(deposit(pay)uint64)",
+        "Method(getMyBalance()uint64)",
+        "Method(withdraw(uint64)uint64)"
+      ],
+      "stack_out": [
+        "Method(deposit(pay)uint64)",
+        "Method(withdraw(uint64)uint64)",
+        "Method(getMyBalance()uint64)"
+      ]
+    },
+    "94": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(deposit(pay)uint64)",
+        "Method(getMyBalance()uint64)",
+        "Method(withdraw(uint64)uint64)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(deposit(pay)uint64)",
+        "Method(withdraw(uint64)uint64)",
+        "Method(getMyBalance()uint64)",
+        "tmp%6#0"
+      ]
+    },
+    "97": {
+      "op": "match deposit withdraw getMyBalance",
+      "stack_out": []
+    },
+    "105": {
+      "op": "err"
+    },
+    "106": {
+      "block": "main___algopy_default_create@12",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "108": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "109": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ]
+    },
+    "111": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%10#0"
+      ]
+    },
+    "112": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "113": {
+      "error": "OnCompletion must be NoOp && can only call when creating",
+      "op": "assert // OnCompletion must be NoOp && can only call when creating",
+      "stack_out": []
+    },
+    "114": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "115": {
+      "op": "return",
+      "stack_out": []
+    },
+    "116": {
+      "subroutine": "smart_contracts.bank_app.contract.bank_app.deposit[routing]",
+      "params": {},
+      "block": "deposit",
+      "stack_in": [],
+      "op": "txn GroupIndex",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "118": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "1"
+      ]
+    },
+    "119": {
+      "op": "-",
+      "defined_out": [
+        "mbrPay#0"
+      ],
+      "stack_out": [
+        "mbrPay#0"
+      ]
+    },
+    "120": {
+      "op": "dup",
+      "defined_out": [
+        "mbrPay#0",
+        "mbrPay#0 (copy)"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "mbrPay#0 (copy)"
+      ]
+    },
+    "121": {
+      "op": "gtxns TypeEnum",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "mbrPay#0"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "gtxn_type%0#0"
+      ]
+    },
+    "123": {
+      "op": "intc_0 // pay",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "mbrPay#0",
+        "pay"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "gtxn_type%0#0",
+        "pay"
+      ]
+    },
+    "124": {
+      "op": "==",
+      "defined_out": [
+        "gtxn_type_matches%0#0",
+        "mbrPay#0"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "gtxn_type_matches%0#0"
+      ]
+    },
+    "125": {
+      "error": "transaction type is pay",
+      "op": "assert // transaction type is pay",
+      "stack_out": [
+        "mbrPay#0"
+      ]
+    },
+    "126": {
+      "op": "dup",
+      "stack_out": [
+        "mbrPay#0",
+        "mbrPay#0 (copy)"
+      ]
+    },
+    "127": {
+      "op": "gtxns Sender",
+      "defined_out": [
+        "mbrPay#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "tmp%0#1"
+      ]
+    },
+    "129": {
+      "op": "txn Sender",
+      "defined_out": [
+        "mbrPay#0",
+        "tmp%0#1",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "tmp%0#1",
+        "tmp%1#1"
+      ]
+    },
+    "131": {
+      "op": "==",
+      "defined_out": [
+        "mbrPay#0",
+        "tmp%2#1"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "tmp%2#1"
+      ]
+    },
+    "132": {
+      "error": "Sender mismatch",
+      "op": "assert // Sender mismatch",
+      "stack_out": [
+        "mbrPay#0"
+      ]
+    },
+    "133": {
+      "op": "dup",
+      "stack_out": [
+        "mbrPay#0",
+        "mbrPay#0 (copy)"
+      ]
+    },
+    "134": {
+      "op": "gtxns Receiver",
+      "defined_out": [
+        "mbrPay#0",
+        "tmp%3#1"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "tmp%3#1"
+      ]
+    },
+    "136": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "mbrPay#0",
+        "tmp%3#1",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "tmp%3#1",
+        "tmp%4#0"
+      ]
+    },
+    "138": {
+      "op": "==",
+      "defined_out": [
+        "mbrPay#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "mbrPay#0",
+        "tmp%5#0"
+      ]
+    },
+    "139": {
+      "error": "Invalid receiver",
+      "op": "assert // Invalid receiver",
+      "stack_out": [
+        "mbrPay#0"
+      ]
+    },
+    "140": {
+      "op": "gtxns Amount",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "142": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "tmp%6#0"
+      ]
+    },
+    "143": {
+      "error": "Zero Amount",
+      "op": "assert // Zero Amount",
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "144": {
+      "op": "bytec_0 // \"user_balances\"",
+      "defined_out": [
+        "\"user_balances\"",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "\"user_balances\""
+      ]
+    },
+    "145": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "materialized_values%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "\"user_balances\"",
+        "materialized_values%0#0"
+      ]
+    },
+    "147": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "148": {
+      "op": "box_len",
+      "defined_out": [
+        "hasDeposited#0",
+        "maybe_value%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "maybe_value%0#0",
+        "hasDeposited#0"
+      ]
+    },
+    "149": {
+      "op": "dup",
+      "stack_out": [
+        "tmp%6#0",
+        "maybe_value%0#0",
+        "hasDeposited#0",
+        "hasDeposited#0 (copy)"
+      ]
+    },
+    "150": {
+      "op": "uncover 2",
+      "defined_out": [
+        "hasDeposited#0",
+        "maybe_value%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "hasDeposited#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "152": {
+      "op": "pop",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "hasDeposited#0"
+      ]
+    },
+    "153": {
+      "op": "bnz deposit_after_if_else@3",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "156": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "0"
+      ]
+    },
+    "157": {
+      "op": "bytec_2 // \"total_users\"",
+      "defined_out": [
+        "\"total_users\"",
+        "0",
+        "hasDeposited#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "0",
+        "\"total_users\""
+      ]
+    },
+    "158": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "hasDeposited#0",
+        "maybe_exists%1#0",
+        "maybe_value%1#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "159": {
+      "error": "check self.total_users exists",
+      "op": "assert // check self.total_users exists",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "160": {
+      "op": "intc_0 // 1",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value%1#0",
+        "1"
+      ]
+    },
+    "161": {
+      "op": "+",
+      "defined_out": [
+        "hasDeposited#0",
+        "tmp%6#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "tmp%8#0"
+      ]
+    },
+    "162": {
+      "op": "bytec_2 // \"total_users\"",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "tmp%8#0",
+        "\"total_users\""
+      ]
+    },
+    "163": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"total_users\"",
+        "tmp%8#0"
+      ]
+    },
+    "164": {
+      "op": "app_global_put",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "165": {
+      "block": "deposit_after_if_else@3",
+      "stack_in": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ],
+      "op": "dup",
+      "defined_out": [
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "hasDeposited#0"
+      ]
+    },
+    "166": {
+      "op": "bz deposit_else_body@5",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "169": {
+      "op": "bytec_0 // \"user_balances\"",
+      "defined_out": [
+        "\"user_balances\"",
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"user_balances\""
+      ]
+    },
+    "170": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "hasDeposited#0",
+        "materialized_values%1#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"user_balances\"",
+        "materialized_values%1#0"
+      ]
+    },
+    "172": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0"
+      ]
+    },
+    "173": {
+      "op": "dup",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "box_prefixed_key%1#0 (copy)",
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "box_prefixed_key%1#0 (copy)"
+      ]
+    },
+    "174": {
+      "op": "box_get",
+      "defined_out": [
+        "aggregate%box_get%0#0",
+        "aggregate%box_get%1#0",
+        "box_prefixed_key%1#0",
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "aggregate%box_get%0#0",
+        "aggregate%box_get%1#0"
+      ]
+    },
+    "175": {
+      "error": "check self.user_balances entry exists",
+      "op": "assert // check self.user_balances entry exists",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "aggregate%box_get%0#0"
+      ]
+    },
+    "176": {
+      "op": "btoi",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "hasDeposited#0",
+        "maybe_value_converted%1#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "maybe_value_converted%1#0"
+      ]
+    },
+    "177": {
+      "op": "dig 3",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "hasDeposited#0",
+        "maybe_value_converted%1#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "maybe_value_converted%1#0",
+        "tmp%6#0"
+      ]
+    },
+    "179": {
+      "op": "+",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "hasDeposited#0",
+        "tmp%10#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "tmp%10#0"
+      ]
+    },
+    "180": {
+      "op": "itob",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "encoded_value%0#0",
+        "hasDeposited#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%1#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "181": {
+      "op": "box_put",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "182": {
+      "block": "deposit_after_if_else@6",
+      "stack_in": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ],
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "0"
+      ]
+    },
+    "183": {
+      "op": "bytec_1 // \"total_deposited\"",
+      "defined_out": [
+        "\"total_deposited\"",
+        "0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "0",
+        "\"total_deposited\""
+      ]
+    },
+    "184": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%2#0",
+        "maybe_value%2#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value%2#0",
+        "maybe_exists%2#0"
+      ]
+    },
+    "185": {
+      "error": "check self.total_deposited exists",
+      "op": "assert // check self.total_deposited exists",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value%2#0"
+      ]
+    },
+    "186": {
+      "op": "dig 2",
+      "defined_out": [
+        "maybe_value%2#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value%2#0",
+        "tmp%6#0"
+      ]
+    },
+    "188": {
+      "op": "+",
+      "defined_out": [
+        "tmp%13#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "tmp%13#0"
+      ]
+    },
+    "189": {
+      "op": "bytec_1 // \"total_deposited\"",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "tmp%13#0",
+        "\"total_deposited\""
+      ]
+    },
+    "190": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"total_deposited\"",
+        "tmp%13#0"
+      ]
+    },
+    "191": {
+      "op": "app_global_put",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "192": {
+      "op": "bytec_0 // \"user_balances\"",
+      "defined_out": [
+        "\"user_balances\"",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"user_balances\""
+      ]
+    },
+    "193": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "materialized_values%3#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"user_balances\"",
+        "materialized_values%3#0"
+      ]
+    },
+    "195": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%3#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%3#0"
+      ]
+    },
+    "196": {
+      "op": "box_get",
+      "defined_out": [
+        "aggregate%box_get%2#0",
+        "aggregate%box_get%3#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "aggregate%box_get%2#0",
+        "aggregate%box_get%3#0"
+      ]
+    },
+    "197": {
+      "error": "check self.user_balances entry exists",
+      "op": "assert // check self.user_balances entry exists",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "aggregate%box_get%2#0"
+      ]
+    },
+    "198": {
+      "op": "btoi",
+      "defined_out": [
+        "maybe_value_converted%2#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "maybe_value_converted%2#0"
+      ]
+    },
+    "199": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "200": {
+      "op": "bytec_3 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "aggregate%val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "201": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "202": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%3#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "tmp%3#0"
+      ]
+    },
+    "203": {
+      "op": "log",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "204": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "1"
+      ]
+    },
+    "205": {
+      "op": "return",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "206": {
+      "block": "deposit_else_body@5",
+      "stack_in": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ],
+      "op": "bytec_0 // \"user_balances\"",
+      "defined_out": [
+        "\"user_balances\""
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"user_balances\""
+      ]
+    },
+    "207": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "materialized_values%2#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "\"user_balances\"",
+        "materialized_values%2#0"
+      ]
+    },
+    "209": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%2#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%2#0"
+      ]
+    },
+    "210": {
+      "op": "dig 2",
+      "defined_out": [
+        "box_prefixed_key%2#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%2#0",
+        "tmp%6#0"
+      ]
+    },
+    "212": {
+      "op": "itob",
+      "defined_out": [
+        "box_prefixed_key%2#0",
+        "encoded_value%1#0",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0",
+        "box_prefixed_key%2#0",
+        "encoded_value%1#0"
+      ]
+    },
+    "213": {
+      "op": "box_put",
+      "stack_out": [
+        "tmp%6#0",
+        "hasDeposited#0"
+      ]
+    },
+    "214": {
+      "op": "b deposit_after_if_else@6"
+    },
+    "217": {
+      "subroutine": "smart_contracts.bank_app.contract.bank_app.withdraw[routing]",
+      "params": {},
+      "block": "withdraw",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "220": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "221": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "222": {
+      "op": "pushint 8 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "224": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "225": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "226": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "227": {
+      "op": "bytec_0 // \"user_balances\"",
+      "defined_out": [
+        "\"user_balances\"",
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "\"user_balances\""
+      ]
+    },
+    "228": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "amount#0",
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "\"user_balances\"",
+        "materialized_values%0#0"
+      ]
+    },
+    "230": {
+      "op": "concat",
+      "defined_out": [
+        "amount#0",
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "231": {
+      "op": "box_get",
+      "defined_out": [
+        "amount#0",
+        "hasDeposited#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "maybe_value%0#0",
+        "hasDeposited#0"
+      ]
+    },
+    "232": {
+      "op": "swap",
+      "stack_out": [
+        "amount#0",
+        "hasDeposited#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "233": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "deposit_amt#0",
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "hasDeposited#0",
+        "deposit_amt#0"
+      ]
+    },
+    "234": {
+      "op": "swap",
+      "stack_out": [
+        "amount#0",
+        "deposit_amt#0",
+        "hasDeposited#0"
+      ]
+    },
+    "235": {
+      "error": "No Deposit Found",
+      "op": "assert // No Deposit Found",
+      "stack_out": [
+        "amount#0",
+        "deposit_amt#0"
+      ]
+    },
+    "236": {
+      "op": "dig 1",
+      "defined_out": [
+        "amount#0",
+        "amount#0 (copy)",
+        "deposit_amt#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "deposit_amt#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "238": {
+      "op": ">=",
+      "defined_out": [
+        "amount#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "amount#0",
+        "tmp%0#1"
+      ]
+    },
+    "239": {
+      "error": "Can't withdraw more than deposited",
+      "op": "assert // Can't withdraw more than deposited",
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "240": {
+      "op": "itxn_begin"
+    },
+    "241": {
+      "op": "txn Sender",
+      "defined_out": [
+        "amount#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0"
+      ]
+    },
+    "243": {
+      "op": "dig 1",
+      "stack_out": [
+        "amount#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "245": {
+      "op": "itxn_field Amount",
+      "stack_out": [
+        "amount#0",
+        "inner_txn_params%0%%param_Receiver_idx_0#0"
+      ]
+    },
+    "247": {
+      "op": "itxn_field Receiver",
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "249": {
+      "op": "intc_0 // pay",
+      "defined_out": [
+        "amount#0",
+        "pay"
+      ],
+      "stack_out": [
+        "amount#0",
+        "pay"
+      ]
+    },
+    "250": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "252": {
+      "op": "intc_1 // 0",
+      "defined_out": [
+        "0",
+        "amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "0"
+      ]
+    },
+    "253": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "amount#0"
+      ]
+    },
+    "255": {
+      "op": "itxn_submit"
+    },
+    "256": {
+      "op": "itxn Amount",
+      "defined_out": [
+        "amount#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0"
+      ]
+    },
+    "258": {
+      "op": "intc_1 // 0",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "0"
+      ]
+    },
+    "259": {
+      "op": "bytec_1 // \"total_deposited\"",
+      "defined_out": [
+        "\"total_deposited\"",
+        "0",
+        "amount#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "0",
+        "\"total_deposited\""
+      ]
+    },
+    "260": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "amount#0",
+        "maybe_exists%1#0",
+        "maybe_value%1#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "261": {
+      "error": "check self.total_deposited exists",
+      "op": "assert // check self.total_deposited exists",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "262": {
+      "op": "dig 2",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "maybe_value%1#0",
+        "amount#0 (copy)"
+      ]
+    },
+    "264": {
+      "op": "-",
+      "defined_out": [
+        "amount#0",
+        "result.Amount#0",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "tmp%1#1"
+      ]
+    },
+    "265": {
+      "op": "bytec_1 // \"total_deposited\"",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "tmp%1#1",
+        "\"total_deposited\""
+      ]
+    },
+    "266": {
+      "op": "swap",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "\"total_deposited\"",
+        "tmp%1#1"
+      ]
+    },
+    "267": {
+      "op": "app_global_put",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0"
+      ]
+    },
+    "268": {
+      "op": "bytec_0 // \"user_balances\"",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "\"user_balances\""
+      ]
+    },
+    "269": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "amount#0",
+        "materialized_values%1#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "\"user_balances\"",
+        "materialized_values%1#0"
+      ]
+    },
+    "271": {
+      "op": "concat",
+      "defined_out": [
+        "amount#0",
+        "box_prefixed_key%1#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "box_prefixed_key%1#0"
+      ]
+    },
+    "272": {
+      "op": "dup",
+      "defined_out": [
+        "amount#0",
+        "box_prefixed_key%1#0",
+        "box_prefixed_key%1#0 (copy)",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "box_prefixed_key%1#0 (copy)"
+      ]
+    },
+    "273": {
+      "op": "box_get",
+      "defined_out": [
+        "aggregate%box_get%0#0",
+        "aggregate%box_get%1#0",
+        "amount#0",
+        "box_prefixed_key%1#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "aggregate%box_get%0#0",
+        "aggregate%box_get%1#0"
+      ]
+    },
+    "274": {
+      "error": "check self.user_balances entry exists",
+      "op": "assert // check self.user_balances entry exists",
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "aggregate%box_get%0#0"
+      ]
+    },
+    "275": {
+      "op": "btoi",
+      "defined_out": [
+        "amount#0",
+        "box_prefixed_key%1#0",
+        "maybe_value_converted%1#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "amount#0",
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "maybe_value_converted%1#0"
+      ]
+    },
+    "276": {
+      "op": "uncover 3",
+      "stack_out": [
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "maybe_value_converted%1#0",
+        "amount#0"
+      ]
+    },
+    "278": {
+      "op": "-",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "result.Amount#0",
+        "tmp%2#1"
+      ],
+      "stack_out": [
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "tmp%2#1"
+      ]
+    },
+    "279": {
+      "op": "itob",
+      "defined_out": [
+        "box_prefixed_key%1#0",
+        "encoded_value%0#0",
+        "result.Amount#0"
+      ],
+      "stack_out": [
+        "result.Amount#0",
+        "box_prefixed_key%1#0",
+        "encoded_value%0#0"
+      ]
+    },
+    "280": {
+      "op": "box_put",
+      "stack_out": [
+        "result.Amount#0"
+      ]
+    },
+    "281": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "282": {
+      "op": "bytec_3 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "283": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "284": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "285": {
+      "op": "log",
+      "stack_out": []
+    },
+    "286": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "287": {
+      "op": "return",
+      "stack_out": []
+    },
+    "288": {
+      "subroutine": "smart_contracts.bank_app.contract.bank_app.getMyBalance[routing]",
+      "params": {},
+      "block": "getMyBalance",
+      "stack_in": [],
+      "op": "bytec_0 // \"user_balances\"",
+      "defined_out": [
+        "\"user_balances\""
+      ],
+      "stack_out": [
+        "\"user_balances\""
+      ]
+    },
+    "289": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"user_balances\"",
+        "materialized_values%0#0"
+      ],
+      "stack_out": [
+        "\"user_balances\"",
+        "materialized_values%0#0"
+      ]
+    },
+    "291": {
+      "op": "concat",
+      "defined_out": [
+        "box_prefixed_key%0#0"
+      ],
+      "stack_out": [
+        "box_prefixed_key%0#0"
+      ]
+    },
+    "292": {
+      "op": "box_get",
+      "defined_out": [
+        "hasDeposited#0",
+        "maybe_value%0#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "hasDeposited#0"
+      ]
+    },
+    "293": {
+      "op": "swap",
+      "stack_out": [
+        "hasDeposited#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "294": {
+      "op": "btoi",
+      "defined_out": [
+        "amt#0",
+        "hasDeposited#0"
+      ],
+      "stack_out": [
+        "hasDeposited#0",
+        "amt#0"
+      ]
+    },
+    "295": {
+      "op": "swap",
+      "stack_out": [
+        "amt#0",
+        "hasDeposited#0"
+      ]
+    },
+    "296": {
+      "error": "You've not been deposited before",
+      "op": "assert // You've not been deposited before",
+      "stack_out": [
+        "amt#0"
+      ]
+    },
+    "297": {
+      "op": "itob",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "298": {
+      "op": "bytec_3 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ],
+      "stack_out": [
+        "aggregate%val_as_bytes%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "299": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "300": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "301": {
+      "op": "log",
+      "stack_out": []
+    },
+    "302": {
+      "op": "intc_0 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "303": {
+      "op": "return",
+      "stack_out": []
+    }
+  }
+}

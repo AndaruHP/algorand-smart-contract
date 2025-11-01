@@ -1,0 +1,286 @@
+#pragma version 11
+#pragma typetrack false
+
+// algopy.arc4.ARC4Contract.approval_program() -> uint64:
+main:
+    intcblock 1 0
+    bytecblock "user_balances" "total_deposited" "total_users" 0x151f7c75
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/bank_app/contract.py:7-8
+    // # Global storage
+    // self.total_deposited = GlobalState(UInt64(0))
+    bytec_1 // "total_deposited"
+    intc_1 // 0
+    app_global_put
+    // smart_contracts/bank_app/contract.py:9
+    // self.total_users = GlobalState(UInt64(0))
+    bytec_2 // "total_users"
+    intc_1 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/bank_app/contract.py:5
+    // class bank_app(ARC4Contract):
+    txn NumAppArgs
+    bz main___algopy_default_create@12
+    txn OnCompletion
+    !
+    assert // OnCompletion must be NoOp
+    txn ApplicationID
+    assert
+    pushbytess 0x3298e7c0 0x31214176 0x40b450d6 // method "deposit(pay)uint64", method "withdraw(uint64)uint64", method "getMyBalance()uint64"
+    txna ApplicationArgs 0
+    match deposit withdraw getMyBalance
+    err
+
+main___algopy_default_create@12:
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    assert // OnCompletion must be NoOp && can only call when creating
+    intc_0 // 1
+    return
+
+
+// smart_contracts.bank_app.contract.bank_app.deposit[routing]() -> void:
+deposit:
+    // smart_contracts/bank_app/contract.py:14
+    // @abimethod
+    txn GroupIndex
+    intc_0 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_0 // pay
+    ==
+    assert // transaction type is pay
+    // smart_contracts/bank_app/contract.py:16-17
+    // # Payment Check
+    // assert mbrPay.sender == Txn.sender, "Sender mismatch"
+    dup
+    gtxns Sender
+    txn Sender
+    ==
+    assert // Sender mismatch
+    // smart_contracts/bank_app/contract.py:18
+    // assert mbrPay.receiver == Global.current_application_address, "Invalid receiver"
+    dup
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    assert // Invalid receiver
+    // smart_contracts/bank_app/contract.py:19
+    // assert mbrPay.amount > 0, "Zero Amount"
+    gtxns Amount
+    dup
+    assert // Zero Amount
+    // smart_contracts/bank_app/contract.py:21-22
+    // # Check if user has deposited before
+    // deposit_amt, hasDeposited = self.user_balances.maybe(Txn.sender)
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    box_len
+    dup
+    uncover 2
+    pop
+    // smart_contracts/bank_app/contract.py:23
+    // if not hasDeposited:
+    bnz deposit_after_if_else@3
+    // smart_contracts/bank_app/contract.py:24
+    // self.total_users.value += 1
+    intc_1 // 0
+    bytec_2 // "total_users"
+    app_global_get_ex
+    assert // check self.total_users exists
+    intc_0 // 1
+    +
+    bytec_2 // "total_users"
+    swap
+    app_global_put
+
+deposit_after_if_else@3:
+    // smart_contracts/bank_app/contract.py:26-27
+    // # Update global & Box storage
+    // if hasDeposited:
+    dup
+    bz deposit_else_body@5
+    // smart_contracts/bank_app/contract.py:28
+    // self.user_balances[Txn.sender] += mbrPay.amount
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    dup
+    box_get
+    assert // check self.user_balances entry exists
+    btoi
+    dig 3
+    +
+    itob
+    box_put
+
+deposit_after_if_else@6:
+    // smart_contracts/bank_app/contract.py:32
+    // self.total_deposited.value += mbrPay.amount
+    intc_1 // 0
+    bytec_1 // "total_deposited"
+    app_global_get_ex
+    assert // check self.total_deposited exists
+    dig 2
+    +
+    bytec_1 // "total_deposited"
+    swap
+    app_global_put
+    // smart_contracts/bank_app/contract.py:34
+    // return self.user_balances[Txn.sender]
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    box_get
+    assert // check self.user_balances entry exists
+    btoi
+    // smart_contracts/bank_app/contract.py:14
+    // @abimethod
+    itob
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+deposit_else_body@5:
+    // smart_contracts/bank_app/contract.py:30
+    // self.user_balances[Txn.sender] = mbrPay.amount
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    dig 2
+    itob
+    box_put
+    b deposit_after_if_else@6
+
+
+// smart_contracts.bank_app.contract.bank_app.withdraw[routing]() -> void:
+withdraw:
+    // smart_contracts/bank_app/contract.py:36
+    // @abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/bank_app/contract.py:38-39
+    // # Check if user has deposited before
+    // deposit_amt, hasDeposited = self.user_balances.maybe(Txn.sender)
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    box_get
+    swap
+    btoi
+    // smart_contracts/bank_app/contract.py:40
+    // assert hasDeposited, "No Deposit Found"
+    swap
+    assert // No Deposit Found
+    // smart_contracts/bank_app/contract.py:41
+    // assert deposit_amt >= amount, "Can't withdraw more than deposited"
+    dig 1
+    >=
+    assert // Can't withdraw more than deposited
+    // smart_contracts/bank_app/contract.py:43-48
+    // # Transfer funds to user using Internal Transaction
+    // result = itxn.Payment(
+    //     receiver=Txn.sender,
+    //     amount=amount,
+    //     fee=0
+    // ).submit()
+    itxn_begin
+    // smart_contracts/bank_app/contract.py:45
+    // receiver=Txn.sender,
+    txn Sender
+    dig 1
+    itxn_field Amount
+    itxn_field Receiver
+    // smart_contracts/bank_app/contract.py:43-44
+    // # Transfer funds to user using Internal Transaction
+    // result = itxn.Payment(
+    intc_0 // pay
+    itxn_field TypeEnum
+    // smart_contracts/bank_app/contract.py:47
+    // fee=0
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/bank_app/contract.py:43-48
+    // # Transfer funds to user using Internal Transaction
+    // result = itxn.Payment(
+    //     receiver=Txn.sender,
+    //     amount=amount,
+    //     fee=0
+    // ).submit()
+    itxn_submit
+    itxn Amount
+    // smart_contracts/bank_app/contract.py:50-51
+    // # Update smart contract accounting
+    // self.total_deposited.value -= amount
+    intc_1 // 0
+    bytec_1 // "total_deposited"
+    app_global_get_ex
+    assert // check self.total_deposited exists
+    dig 2
+    -
+    bytec_1 // "total_deposited"
+    swap
+    app_global_put
+    // smart_contracts/bank_app/contract.py:52
+    // self.user_balances[Txn.sender] -= amount
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    dup
+    box_get
+    assert // check self.user_balances entry exists
+    btoi
+    uncover 3
+    -
+    itob
+    box_put
+    // smart_contracts/bank_app/contract.py:36
+    // @abimethod
+    itob
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.bank_app.contract.bank_app.getMyBalance[routing]() -> void:
+getMyBalance:
+    // smart_contracts/bank_app/contract.py:58
+    // amt, hasDeposited = self.user_balances.maybe(Txn.sender)
+    bytec_0 // "user_balances"
+    txn Sender
+    concat
+    box_get
+    swap
+    btoi
+    // smart_contracts/bank_app/contract.py:59
+    // assert hasDeposited, "You've not been deposited before"
+    swap
+    assert // You've not been deposited before
+    // smart_contracts/bank_app/contract.py:56
+    // @abimethod
+    itob
+    bytec_3 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
